@@ -1,4 +1,4 @@
-import { app, server } from '../server.mjs'
+import { app } from '../app.mjs'
 import { describe, test, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest'
 import request from 'supertest'
 import express from 'express'
@@ -40,10 +40,6 @@ describe('Express REST API', () => {
   })
 
   afterAll(() => {
-    // Закриваємо сервер після тестів
-    if (server && server.listening) {
-      server.close()
-    }
     vi.restoreAllMocks()
   })
 

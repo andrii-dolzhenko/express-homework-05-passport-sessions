@@ -56,7 +56,7 @@ async function main() {
   }
 
   const dashboard = new JSDOM(await readFile(join(ROOT, 'index.html'), 'utf8')).window.document
-  for (const id of ['#auth-submit', '#check-access', '#session-check']) {
+  for (const id of ['#auth-submit', '#check-access', '#session-check', '#session-reset']) {
     if (!dashboard.querySelector(id)?.disabled) {
       throw new Error('Live action not disabled in preview: ' + id)
     }

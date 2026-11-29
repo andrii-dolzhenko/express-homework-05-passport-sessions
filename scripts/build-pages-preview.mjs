@@ -68,7 +68,7 @@ function makeThemeControlsClientOnly(document) {
 function disableServerControls(document) {
   const selectors = [
     '#auth-form input', '#auth-form button', '.demo-tabs button',
-    '#check-access', '#demo-logout', '#session-check',
+    '#check-access', '#demo-logout', '#session-check', '#session-reset',
   ]
   for (const element of document.querySelectorAll(selectors.join(', '))) {
     element.disabled = true
@@ -189,7 +189,7 @@ const previewCss = String.raw`
   font-size: 0.89rem;
 }
 #auth-form :disabled, .demo-tabs button:disabled,
-#check-access:disabled, #session-check:disabled {
+#check-access:disabled, #session-check:disabled, #session-reset:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
