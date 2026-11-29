@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import request from 'supertest'
-import { app } from '../server.mjs'
+import { app } from '../app.mjs'
 
 describe('EJS article pages', () => {
   test('GET /articles renders an HTML list for a browser', async () => {

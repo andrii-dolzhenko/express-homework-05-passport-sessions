@@ -7,6 +7,10 @@ passport.use(new LocalStrategy(
   { usernameField: 'email', passwordField: 'password' },
   async (email, password, done) => {
     try {
+      if (Buffer.byteLength(password, 'utf8') > 72) {
+        return done(null, false)
+      }
+
       const account = accounts.get(email.trim().toLowerCase())
       if (!account) return done(null, false)
       const valid = await bcrypt.compare(password, account.passwordHash)

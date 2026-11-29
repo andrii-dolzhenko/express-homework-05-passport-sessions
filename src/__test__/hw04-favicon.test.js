@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import request from 'supertest'
-import { app } from '../server.mjs'
+import { app } from '../app.mjs'
 
 const pages = ['/users', '/users/test-user-1', '/articles', '/articles/test-article-1']
 

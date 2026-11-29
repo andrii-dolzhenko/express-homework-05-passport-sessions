@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import request from 'supertest'
-import { app } from '../server.mjs'
+import { app } from '../app.mjs'
 
 describe('HW04 theme preference cookie', () => {
   test('defaults to Light in the PUG page', async () => {

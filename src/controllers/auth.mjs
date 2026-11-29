@@ -28,10 +28,16 @@ export async function register(req, res, next) {
   const { email, password } = credentials
   if (accounts.has(email)) return res.status(409).json({ error: 'Email already exists' })
 
+  const passwordHash = await bcrypt.hash(password, 10)
+
+  // bcrypt.hash is asynchronous, so another request may register this email
+  // while the hash is being calculated. Recheck immediately before the write.
+  if (accounts.has(email)) return res.status(409).json({ error: 'Email already exists' })
+
   const account = {
     id: randomUUID(),
     email,
-    passwordHash: await bcrypt.hash(password, 10),
+    passwordHash,
   }
   accounts.set(email, account)
 

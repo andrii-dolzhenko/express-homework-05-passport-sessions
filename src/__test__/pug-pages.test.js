@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import request from 'supertest'
-import { app } from '../server.mjs'
+import { app } from '../app.mjs'
 
 describe('PUG user pages', () => {
   test('GET /users renders an HTML list when requested by a browser', async () => {
